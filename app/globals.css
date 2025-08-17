@@ -1,0 +1,264 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Retro Mac Classic theme tokens */
+:root {
+  /* Core palette */
+  --paper: #ffffff;
+  --ink: #000000;
+  --border: #000000; /* hairline borders */
+  --background: #ffffff; /* main desktop/paper per request */
+
+  /* Accents */
+  --accent-red: #ff2d2d;
+  --accent-blue: #2374ff;
+  --accent-yellow: #ffcc00;
+  --accent-green: #0cb45b;
+  --accent-orange: #ff7a00;
+  --retro-yellow: #ffcc33;
+
+  /* Chrome stripes */
+  --chrome-light: #ffffff;
+  --chrome-dark: #f1f1f1;
+
+  /* Content textures */
+  --card-bg: #ffffff;
+  --dot-color: #e5e5e5;
+  --dot-size: 1px;
+  --dot-gap: 8px;
+
+  /* Typography scale (larger for stronger pixel feel) */
+  --retro-font-sm: 14px;
+  --retro-font-md: 18px;
+  --retro-font-lg: 24px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 6px;
+  /* Map core tokens to existing semantic slots used by Tailwind v4 theme */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: #f5f5f5;
+  --secondary-foreground: var(--ink);
+  --muted: #f5f5f5;
+  --muted-foreground: #4a4a4a;
+  --accent: #f5f5f5;
+  --accent-foreground: var(--ink);
+  --destructive: var(--accent-red);
+  --border: var(--border);
+  --input: var(--paper);
+  --ring: var(--ink);
+  --chart-1: #6b7280;
+  --chart-2: #3b82f6;
+  --chart-3: #7c3aed;
+  --chart-4: #22c55e;
+  --chart-5: #f59e0b;
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: #f5f5f5;
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ink);
+}
+
+.dark {
+  /* Keep high-contrast styling in dark as well */
+  --background: #111111;
+  --foreground: #f6f6f6;
+  --card: #1a1a1a;
+  --card-foreground: #f6f6f6;
+  --popover: #1a1a1a;
+  --popover-foreground: #f6f6f6;
+  --primary: #f6f6f6;
+  --primary-foreground: #111111;
+  --secondary: #222222;
+  --secondary-foreground: #f6f6f6;
+  --muted: #222222;
+  --muted-foreground: #b4b4b4;
+  --accent: #222222;
+  --accent-foreground: #f6f6f6;
+  --destructive: #ff5a5a;
+  --border: #f6f6f6;
+  --input: #222222;
+  --ring: #f6f6f6;
+  --chart-1: #93c5fd;
+  --chart-2: #a78bfa;
+  --chart-3: #86efac;
+  --chart-4: #fca5a5;
+  --chart-5: #fde68a;
+  --sidebar: #1a1a1a;
+  --sidebar-foreground: #f6f6f6;
+  --sidebar-primary: #93c5fd;
+  --sidebar-primary-foreground: #111111;
+  --sidebar-accent: #222222;
+  --sidebar-accent-foreground: #f6f6f6;
+  --sidebar-border: #f6f6f6;
+  --sidebar-ring: #f6f6f6;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-pixel, var(--font-mono));
+    font-size: var(--retro-font-md);
+    line-height: 1.5;
+  }
+}
+
+/* Helpers and retro composition classes */
+.app-shell {
+  min-height: 100vh;
+  background: var(--background);
+}
+
+.pixel-font {
+  font-family: var(--font-pixel, var(--font-mono));
+}
+
+.retro-smooth {
+  font-family: var(--font-mono);
+}
+
+/* Size helpers so we can keep the smallest copy smoother */
+.text-xs, .text-[10px], .text-[11px], .text-[12px] {
+  font-family: var(--font-mono);
+}
+
+.nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-ring {
+  outline: none;
+}
+.focus-ring:focus-visible {
+  outline: 2px solid #000;
+  outline-offset: 2px;
+}
+
+/* Legacy vertical stripe helper kept if needed later */
+.bg-chrome {
+  background: var(--paper);
+}
+
+.window-card {
+  background: var(--paper);
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  /* inner white hairline + strong outer crisp line */
+  box-shadow: inset 0 0 0 1px #ffffff, 0 0 0 1px var(--border);
+}
+
+.window-chrome {
+  --chrome-height: 28px;
+  --chrome-stripes: 5;
+  --stripe-gap: calc(var(--chrome-height) / var(--chrome-stripes));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--chrome-height);
+  padding: 0 8px;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--border) 0 1px,
+    transparent 1px var(--stripe-gap)
+  );
+  border-bottom: 2px solid var(--border);
+}
+
+.window-title {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--ink);
+  padding: 0 8px;
+  line-height: 24px;
+  border: 1px solid var(--border);
+}
+
+.window-content {
+  background: var(--paper);
+}
+.window-content.dotted {
+  background-color: var(--card-bg);
+  background-image:
+    radial-gradient(var(--dot-color) var(--dot-size), transparent var(--dot-size)),
+    radial-gradient(var(--dot-color) var(--dot-size), transparent var(--dot-size));
+  background-position: 0 0, calc(var(--dot-gap) / 2) calc(var(--dot-gap) / 2);
+  background-size: var(--dot-gap) var(--dot-gap);
+}
+
+/* Themed desktops */
+.theme-teal {
+  --background: #e6fffb;
+  --card-bg: #ffffff;
+}
+.theme-blue {
+  --background: #eaf2ff;
+  --card-bg: #ffffff;
+}
+.theme-green {
+  --background: #ecfff1;
+  --card-bg: #ffffff;
+}
+.theme-orange {
+  --background: #fff4e6;
+  --card-bg: #ffffff;
+}
+.theme-yellow {
+  --background: #fffbe6;
+  --card-bg: #ffffff;
+}
